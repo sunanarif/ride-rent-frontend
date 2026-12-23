@@ -4,12 +4,22 @@ import { useState } from "react";
 import { Link, Button, Dropdown, Avatar, Label } from "@heroui/react";
 import { ArrowRightFromSquare, Gear, Heart, Persons } from "@gravity-ui/icons";
 import { authClient } from "@/lib/auth-client";
+import { useParams, usePathname } from "next/navigation";
 
 export function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const { data: session } = authClient.useSession()
     const user = session?.user
-    console.log(user)
+    // console.log(user)
+    const pathName = usePathname()
+    console.log(pathName)
+    const logOut = async () => {
+        await authClient.signOut();
+    }
+
+    if (pathName.includes('dashboard')) {
+        return null
+    }
 
     return (
         <nav className="sticky top-0 z-40 w-full border-b border-gray-100 bg-white/80 backdrop-blur-lg">
@@ -125,11 +135,11 @@ export function Navbar() {
                                 <Dropdown.Menu>
                                     {
                                         user.role == 'customer' ? <>
-                                            
+
                                             <Dropdown.Item id="profile" textValue="Profile">
                                                 <Label>Profile</Label>
                                             </Dropdown.Item>
-                                            <Dropdown.Item id="logout" textValue="Logout" variant="danger">
+                                            <Dropdown.Item id="logout" textValue="Logout" variant="danger" onClick={logOut}>
                                                 <div className="flex w-full items-center justify-between gap-2">
                                                     <Label>Log Out</Label>
                                                     <ArrowRightFromSquare className="size-3.5 text-danger" />
@@ -139,12 +149,15 @@ export function Navbar() {
                                             :
                                             <>
                                                 <Dropdown.Item id="dashboard" textValue="Dashboard">
-                                                    <Label>Dashboard</Label>
+                                                    <Link href={`/dashboard/${user?.role}/overview`}>
+
+                                                        <Label>Dashboard</Label>
+                                                    </Link>
                                                 </Dropdown.Item>
                                                 <Dropdown.Item id="profile" textValue="Profile">
                                                     <Label>Profile</Label>
                                                 </Dropdown.Item>
-                                                <Dropdown.Item id="logout" textValue="Logout" variant="danger">
+                                                <Dropdown.Item id="logout" textValue="Logout" variant="danger" onClick={logOut}>
                                                     <div className="flex w-full items-center justify-between gap-2">
                                                         <Label>Log Out</Label>
                                                         <ArrowRightFromSquare className="size-3.5 text-danger" />

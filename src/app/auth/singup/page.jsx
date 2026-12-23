@@ -31,7 +31,7 @@ export default function SingInPage() {
             name: user.name, // required
             email: user.email,
             password: user.password, // required
-            image: user.image,
+            image: user.url,
             role:user.role,
             isBlock:false,
         });

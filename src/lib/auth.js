@@ -4,7 +4,7 @@ import { mongodbAdapter } from "@better-auth/mongo-adapter";
 
 
 const client = new MongoClient(process.env.MONGODB_URI);
-const db = client.db('Ride-Rent');
+const db = client.db('RideRent');
 
 export const auth = betterAuth({
   database: mongodbAdapter(db, {
